@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>WGMI Studio · Retour Snapchat</title>
+<style>body{background:#141e30;color:white;margin:0;font:18px/1.6 system-ui;display:grid;min-height:100svh;place-items:center}main{width:min(86%,510px)}strong{color:#ff873d}h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.05em;line-height:1.1}button{background:#ff873d;padding:15px 20px;font:bold 16px system-ui;border:none;border-radius:8px}p{color:#d8e2f5}</style></head>
+<body><main><strong>WGMI Studio</strong><h1>Connexion à Snapchat</h1>
+<p id="info">Cette page reçoit la réponse de Snapchat. Lance la connexion depuis WGMI Studio sur ton PC.</p>
+<button hidden id="copy">Copier la réponse pour Studio</button><p id="status" role="status"></p></main>
+<script>
+(()=>{
+const q=new URLSearchParams(location.search);
+history.replaceState(null,'',location.pathname);
+const info=document.getElementById('info'),btn=document.getElementById('copy'),status=document.getElementById('status');
+if(q.has('error')){info.textContent='Autorisation refusée ou interrompue. Reviens dans WGMI Studio.';return}
+if(!q.has('code')&&!q.has('state'))return;
+const code=q.get('code'),state=q.get('state');
+if(!code||code.length>4096||!state||!/^[a-zA-Z0-9_-]{32,128}$/.test(state)||q.getAll('code').length!==1||q.getAll('state').length!==1){info.textContent='Réponse incomplète. Relance la connexion depuis Studio.';return}
+info.textContent='Copie cette réponse temporaire uniquement dans la fenêtre de connexion Snapchat de WGMI Studio sur ton PC. Ne la partage avec personne.';
+btn.hidden=false;
+btn.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({code,state}));btn.hidden=true;status.textContent='Réponse copiée. Colle-la dans Studio pour terminer la connexion.'}catch{status.textContent='Autorise la copie dans ton navigateur, puis réessaie.'}};
+})();
+</script></body></html>
